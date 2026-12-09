@@ -17,8 +17,8 @@
       "sjis"
     ];
     fileformats = [
-      "dos"
       "unix"
+      "dos"
     ]; # "mac" is deprecated after macOS-9
     backspace = [
       "indent"
