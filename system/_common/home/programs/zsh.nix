@@ -37,10 +37,9 @@
         }"
 
         # --- Proto Environment ---
-        export PATH="$PROTO_HOME/shims:PROTO_HOME/bin:$PATH"
-        if command -v proto >/dev/null 2>&1; then
-          eval "$(proto activate zsh)"
-        fi
+        # activate は precmd/chpwd のたびに PATH の先頭を奪い、direnv/Nix の devShell を上書きする。
+        # shim を末尾に置けば、Nix 管理のプロジェクトでは Nix が勝ち、それ以外は .prototools を読んで解決する。
+        export PATH="$PATH:$PROTO_HOME/shims:$PROTO_HOME/bin"
 
         # --- Functions ---
         function vf() { nvim "$(fzf)" }
