@@ -9,24 +9,38 @@
 # Built-in themes: catppuccin, terminal, tokyo-night, dracula, nord,
 #                  gruvbox, one-dark, solarized, kanagawa, rose-pine,
 #                  vesper
-# name = "catppuccin"
+name = "catppuccin"
 
 # Follow host terminal light/dark appearance and switch Herdr UI themes.
 # Existing manual behavior is unchanged unless this is true.
-# auto_switch = false
+auto_switch = false
 # dark_name = "catppuccin"
 # light_name = "catppuccin-latte"
 
 # Override individual color tokens on top of the base theme.
 # Accepts: hex (#rrggbb), named colors, rgb(r,g,b), or panel_bg = "reset"
-# [theme.custom]
-# sidebar_bg = "#181825"
-# active_row_bg = "#1e1e2e"
-# selection_bg = "#313244"
-# panel_bg = "reset"
-# accent = "#f5c2e7"
-# red = "#ff6188"
-# green = "#a6e3a1"
+
+# Catppuccin Frappe. Each token takes the Frappe color of the same role
+# that the built-in catppuccin (Mocha) theme uses (src/app/state.rs).
+[theme.custom]
+accent = "#8caaee"         # blue
+panel_bg = "#292c3c"       # mantle
+active_row_bg = "#303446"  # base
+selection_bg = "#414559"   # surface0
+surface0 = "#414559"       # surface0
+surface1 = "#51576d"       # surface1
+surface_dim = "#303446"    # base
+overlay0 = "#737994"       # overlay0
+overlay1 = "#838ba7"       # overlay1
+text = "#c6d0f5"           # text
+subtext0 = "#a5adce"       # subtext0
+mauve = "#ca9ee6"
+green = "#a6d189"
+yellow = "#e5c890"
+red = "#e78284"
+blue = "#8caaee"
+teal = "#81c8be"
+peach = "#ef9f76"
 
 # Layer appearance-specific overrides on top when auto_switch is enabled.
 # [theme.custom.light]
