@@ -3,8 +3,8 @@ local act = wezterm.action
 
 return {
 	keys = {
-		{ key = "Tab", mods = "CTRL", action = act.ActivateTabRelative(1) },
-		{ key = "Tab", mods = "SHIFT|CTRL", action = act.ActivateTabRelative(-1) },
+		{ key = "Tab", mods = "CTRL", action = act.SendKey({ key = "Tab", mods = "ALT" }) },
+		{ key = "Tab", mods = "SHIFT|CTRL", action = act.SendKey({ key = "Tab", mods = "ALT|SHIFT" }) },
 		{ key = "Enter", mods = "LEADER", action = act.ToggleFullScreen },
 		-- Let Neovim tell Shift+Enter apart from Enter (CSI u encoding of <S-CR>)
 		{ key = "Enter", mods = "SHIFT", action = act.SendString("\x1b[13;2u") },
