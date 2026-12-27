@@ -129,6 +129,7 @@
       "orbstack"
       "windows-app"
       "tailscale-app"
+      "moonlight"
       "obsidian"
       "zoom"
       "stablyai/orca/orca"
