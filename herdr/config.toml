@@ -175,6 +175,30 @@ pane=$("$h" tab create --focus --label claude | jq -r '.result.root_pane.pane_id
 '''
 description = "Claude Code: open in a new tab"
 
+[[keys.command]]
+key = "alt+n"
+type = "plugin_action"
+command = "nvim-nav.left"
+description = "Navigate left (herdr / Neovim)"
+
+[[keys.command]]
+key = "alt+t"
+type = "plugin_action"
+command = "nvim-nav.down"
+description = "Navigate down (herdr / Neovim)"
+
+[[keys.command]]
+key = "alt+s"
+type = "plugin_action"
+command = "nvim-nav.up"
+description = "Navigate up (herdr / Neovim)"
+
+[[keys.command]]
+key = "alt+k"
+type = "plugin_action"
+command = "nvim-nav.right"
+description = "Navigate right (herdr / Neovim)"
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]

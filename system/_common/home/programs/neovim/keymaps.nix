@@ -3,15 +3,14 @@
 let
   inherit (import ./lib.nix { inherit lib; })
     dir
-    vimDir
     map
     nmap
     cmd
     ;
 
-  # Modifiers for window focus / resize
-  moveMod = "C";
-  resizeMod = "A";
+  # Window resize is Alt+Shift+direction. Window focus (Alt+direction) comes from
+  # nvim-nav so it can cross into herdr panes (programs/herdr.nix).
+  resizeKey = k: "<A-${lib.toUpper k}>";
 
   motion = {
     left = "h";
@@ -55,8 +54,7 @@ in
     (nmap "<leader>wn" (cmd "tabnext") "Next tab")
     (nmap "<leader>wp" (cmd "tabprevious") "Previous tab")
   ]
-  # Cursor / window focus / window resize per direction
+  # Cursor / window resize per direction
   ++ lib.mapAttrsToList (d: k: map [ "n" "v" ] k motion.${d} null) dir
-  ++ lib.mapAttrsToList (d: k: nmap "<${moveMod}-${k}>" "<C-w>${vimDir.${d}}" "Go to ${d} window") dir
-  ++ lib.mapAttrsToList (d: k: nmap "<${resizeMod}-${k}>" (cmd resize.${d}) "Resize window ${d}") dir;
+  ++ lib.mapAttrsToList (d: k: nmap (resizeKey k) (cmd resize.${d}) "Resize window ${d}") dir;
 }

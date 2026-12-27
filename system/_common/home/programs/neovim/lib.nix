@@ -9,14 +9,6 @@ rec {
     right = "k";
   };
 
-  # Vim's own direction keys, for <C-w> commands
-  vimDir = {
-    left = "h";
-    down = "j";
-    up = "k";
-    right = "l";
-  };
-
   map = mode: key: action: desc: {
     inherit mode key action;
     options = {
