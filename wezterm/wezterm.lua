@@ -46,14 +46,12 @@ config.window_background_opacity = 0.85
 -- Tab Bar
 config.use_fancy_tab_bar = false
 config.enable_tab_bar = true
-config.hide_tab_bar_if_only_one_tab = false
+config.hide_tab_bar_if_only_one_tab = true
 config.tab_bar_at_bottom = true
 config.tab_max_width = 30
 
 config.status_update_interval = 1000
 
-config.disable_default_key_bindings = true
-config.leader = { key = ",", mods = "CTRL", timeout_milliseconds = 1500 }
 config.keys = keybinds.keys
 config.key_tables = keybinds.key_tables
 
