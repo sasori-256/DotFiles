@@ -9,8 +9,6 @@ local config = {}
 -- Pull files
 local keybinds = require("keybinds")
 require("format")
--- require 'status'
-require("event")
 require("tabline")
 
 -- In newer versions of wezterm, use the config_builder which will
@@ -54,8 +52,5 @@ config.status_update_interval = 1000
 
 config.keys = keybinds.keys
 config.key_tables = keybinds.key_tables
-
--- 設定中
--- config.mouse_bindings = require('mousebinds').mouse_bindings
 
 return config
