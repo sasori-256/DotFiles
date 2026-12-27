@@ -6,9 +6,11 @@
     ./programs/direnv.nix
     ./programs/fzf.nix
     ./programs/git.nix
-    ./programs/neovim.nix
+    ./programs/neovim
     ./programs/nh.nix
+    ./programs/nix-update.nix
     ./programs/ollama.nix
+    ./programs/skills.nix
     ./programs/ssh.nix
     ./programs/starship.nix
     ./programs/typst.nix
