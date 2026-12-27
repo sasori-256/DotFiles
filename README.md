@@ -19,6 +19,7 @@ Neovim, WezTerm, Starship などの設定を管理するリポジトリ。
 DotFiles/
 ├── nvim-windows/        # Windows 専用 Neovim 設定 (LazyVim ベース)
 ├── wezterm/             # WezTerm 設定 (Windows / macOS 共用)
+├── herdr/               # herdr 設定と自前プラグイン (nvim-nav)
 ├── starship.toml        # Starship 設定 (Windows / macOS 共用)
 ├── powershell/          # PowerShell 設定
 ├── fonts/moralerspace/  # カスタムフォントの Nix derivation
@@ -86,17 +87,27 @@ Nix で完全宣言的に管理。プラグインのインストールは不要�
 
 ---
 
-## WezTerm
+## WezTerm + herdr
 
 - **フォント**: Moralerspace Neon (Nerd Font)
-- **カラースキーム**: Catppuccin Frappe
+- **カラースキーム**: Catppuccin Frappe（WezTerm / herdr とも）
 - **背景透過**: 0.85
-- **リーダーキー**: `Ctrl+,`
+- ペインとタブは [herdr](https://herdr.dev) で管理。WezTerm は標準のキーバインドのまま（Leader なし）
+- herdr の prefix: `Ctrl+q`
 
 ### 主なキーバインド
 
 | キー | 動作 |
 |---|---|
+| `Alt + n/t/s/k` | ペイン移動 (Tomisuke 配列、Neovim の分割とも連携) |
+| `Alt + Shift + n/t/s/k` | Neovim のウィンドウをリサイズ |
+| `Alt + Tab` / `Ctrl + Tab` / `Alt + 1..9` | herdr のタブ移動 |
+| `prefix + \|` | ペインを縦に分割 |
+| `prefix + a` | 新しいタブで Claude Code を開く |
+| `prefix + Ctrl + g` | lazygit をポップアップで開く |
+| `⌘ + 1..9` | WezTerm のタブ移動 |
+
+---|---|
 | `LEADER + a` | 右 40% に Claude Code を開く (トグル) |
 | `LEADER + A` | 新規タブで Claude Code を開く |
 | `LEADER + -` | ペインを縦分割 |

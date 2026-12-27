@@ -2,123 +2,14 @@ local wezterm = require("wezterm")
 local act = wezterm.action
 
 return {
+	-- Only overrides on top of WezTerm's default key bindings.
+	-- Panes and tabs inside a window are handled by herdr.
 	keys = {
-		{ key = "Tab", mods = "CTRL", action = act.ActivateTabRelative(1) },
-		{ key = "Tab", mods = "SHIFT|CTRL", action = act.ActivateTabRelative(-1) },
-		{ key = "Enter", mods = "LEADER", action = act.ToggleFullScreen },
-		{ key = "-", mods = "CTRL|LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
-		{ key = "|", mods = "SHIFT|CTRL|LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
-		{ key = "+", mods = "SHIFT|LEADER", action = act.IncreaseFontSize },
-		{ key = "-", mods = "LEADER", action = act.DecreaseFontSize },
-		{ key = "0", mods = "LEADER", action = act.ResetFontSize },
-		{ key = "1", mods = "LEADER", action = act.ActivateTab(0) },
-		{ key = "2", mods = "LEADER", action = act.ActivateTab(1) },
-		{ key = "3", mods = "LEADER", action = act.ActivateTab(2) },
-		{ key = "4", mods = "LEADER", action = act.ActivateTab(3) },
-		{ key = "5", mods = "LEADER", action = act.ActivateTab(4) },
-		{ key = "6", mods = "LEADER", action = act.ActivateTab(5) },
-		{ key = "7", mods = "LEADER", action = act.ActivateTab(6) },
-		{ key = "8", mods = "LEADER", action = act.ActivateTab(7) },
-		{ key = "9", mods = "LEADER", action = act.ActivateTab(-1) },
-		{ key = "C", mods = "SHIFT|CTRL", action = act.CopyTo("Clipboard") },
-		{ key = "f", mods = "LEADER", action = act.Search("CurrentSelectionOrEmptyString") },
-		{ key = "k", mods = "LEADER", action = act.ClearScrollback("ScrollbackOnly") },
-		{ key = "l", mods = "LEADER", action = act.ShowDebugOverlay },
-		{ key = "m", mods = "LEADER", action = act.Hide },
-		{ key = "n", mods = "LEADER", action = act.SpawnWindow },
-		{ key = "p", mods = "LEADER", action = act.ActivateCommandPalette },
-		{ key = "r", mods = "LEADER", action = act.ReloadConfiguration },
-		{ key = "t", mods = "LEADER", action = act.SpawnTab("CurrentPaneDomain") },
-		{
-			key = "u",
-			mods = "LEADER",
-			action = act.CharSelect({ copy_on_select = true, copy_to = "ClipboardAndPrimarySelection" }),
-		},
-		{ key = "V", mods = "SHIFT|CTRL", action = act.PasteFrom("Clipboard") },
-		{ key = "W", mods = "SHIFT|CTRL", action = act.CloseCurrentTab({ confirm = true }) },
-		{ key = "X", mods = "SHIFT|CTRL", action = act.ActivateCopyMode },
-		{ key = "[", mods = "SHIFT|SUPER", action = act.ActivateTabRelative(-1) },
-		{ key = "]", mods = "SHIFT|SUPER", action = act.ActivateTabRelative(1) },
-		{ key = "f", mods = "SHIFT|CTRL", action = act.Search("CurrentSelectionOrEmptyString") },
-		{ key = "f", mods = "SUPER", action = act.Search("CurrentSelectionOrEmptyString") },
-		{ key = "k", mods = "SHIFT|CTRL", action = act.ClearScrollback("ScrollbackOnly") },
-		{ key = "k", mods = "SUPER", action = act.ClearScrollback("ScrollbackOnly") },
-		{ key = "l", mods = "SHIFT|CTRL", action = act.ShowDebugOverlay },
-		{ key = "p", mods = "SHIFT|CTRL", action = act.ActivateCommandPalette },
-		{ key = "r", mods = "SHIFT|CTRL", action = act.ReloadConfiguration },
-		{ key = "r", mods = "SUPER", action = act.ReloadConfiguration },
-		{ key = "t", mods = "SHIFT|CTRL", action = act.SpawnTab("CurrentPaneDomain") },
-		{ key = "t", mods = "SUPER", action = act.SpawnTab("CurrentPaneDomain") },
-		{
-			key = "u",
-			mods = "SHIFT|CTRL",
-			action = act.CharSelect({ copy_on_select = true, copy_to = "ClipboardAndPrimarySelection" }),
-		},
-		{ key = "x", mods = "SHIFT|CTRL", action = act.ActivateCopyMode },
-		{ key = "{", mods = "SUPER", action = act.ActivateTabRelative(-1) },
-		{ key = "{", mods = "SHIFT|SUPER", action = act.ActivateTabRelative(-1) },
-		{ key = "}", mods = "SUPER", action = act.ActivateTabRelative(1) },
-		{ key = "}", mods = "SHIFT|SUPER", action = act.ActivateTabRelative(1) },
-		{ key = "phys:Space", mods = "SHIFT|CTRL", action = act.QuickSelect },
-		{ key = "PageUp", mods = "SHIFT", action = act.ScrollByPage(-1) },
-		{ key = "PageUp", mods = "CTRL", action = act.ActivateTabRelative(-1) },
-		{ key = "PageUp", mods = "SHIFT|CTRL", action = act.MoveTabRelative(-1) },
-		{ key = "PageDown", mods = "SHIFT", action = act.ScrollByPage(1) },
-		{ key = "PageDown", mods = "CTRL", action = act.ActivateTabRelative(1) },
-		{ key = "PageDown", mods = "SHIFT|CTRL", action = act.MoveTabRelative(1) },
-		{ key = "LeftArrow", mods = "SHIFT|CTRL", action = act.ActivatePaneDirection("Left") },
-		{ key = "LeftArrow", mods = "SHIFT|ALT|CTRL", action = act.AdjustPaneSize({ "Left", 1 }) },
-		{ key = "RightArrow", mods = "SHIFT|CTRL", action = act.ActivatePaneDirection("Right") },
-		{ key = "RightArrow", mods = "SHIFT|ALT|CTRL", action = act.AdjustPaneSize({ "Right", 1 }) },
-		{ key = "UpArrow", mods = "SHIFT|CTRL", action = act.ActivatePaneDirection("Up") },
-		{ key = "UpArrow", mods = "SHIFT|ALT|CTRL", action = act.AdjustPaneSize({ "Up", 1 }) },
-		{ key = "DownArrow", mods = "SHIFT|CTRL", action = act.ActivatePaneDirection("Down") },
-		{ key = "DownArrow", mods = "SHIFT|ALT|CTRL", action = act.AdjustPaneSize({ "Down", 1 }) },
-		{ key = "Insert", mods = "SHIFT", action = act.PasteFrom("PrimarySelection") },
-		{ key = "Insert", mods = "CTRL", action = act.CopyTo("PrimarySelection") },
-		{ key = "Copy", mods = "NONE", action = act.CopyTo("Clipboard") },
-		{ key = "Paste", mods = "NONE", action = act.PasteFrom("Clipboard") },
-
-		{ key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
-
-		-- Claude Code
-		{
-			key = "a",
-			mods = "LEADER",
-			action = wezterm.action_callback(function(window, pane)
-				local tab = window:active_tab()
-				for _, p in ipairs(tab:panes()) do
-					local proc = p:get_foreground_process_name() or ""
-					if proc:find("claude") then
-						window:perform_action(act.ActivatePaneById(p:pane_id()), pane)
-						return
-					end
-				end
-				window:perform_action(
-					act.SplitPane({
-						direction = "Right",
-						command = { args = { "claude" } },
-						size = { Percent = 40 },
-					}),
-					pane
-				)
-			end),
-		},
-		{
-			key = "A",
-			mods = "LEADER",
-			action = act.SpawnCommandInNewTab({ args = { "claude" } }),
-		},
-
-		-- Move Window
-		{ key = "n", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
-		{ key = "N", mods = "LEADER", action = act.AdjustPaneSize({ "Left", 1 }) },
-		{ key = "t", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
-		{ key = "T", mods = "LEADER", action = act.AdjustPaneSize({ "Down", 1 }) },
-		{ key = "s", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
-		{ key = "S", mods = "LEADER", action = act.AdjustPaneSize({ "Up", 1 }) },
-		{ key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
-		{ key = "K", mods = "LEADER", action = act.AdjustPaneSize({ "Right", 1 }) },
+		-- Forward Ctrl+Tab to herdr as Alt+Tab (Windows takes Alt+Tab for itself)
+		{ key = "Tab", mods = "CTRL", action = act.SendKey({ key = "Tab", mods = "ALT" }) },
+		{ key = "Tab", mods = "SHIFT|CTRL", action = act.SendKey({ key = "Tab", mods = "ALT|SHIFT" }) },
+		-- Let Neovim tell Shift+Enter apart from Enter (CSI u encoding of <S-CR>)
+		{ key = "Enter", mods = "SHIFT", action = act.SendString("\x1b[13;2u") },
 	},
 
 	key_tables = {

@@ -33,6 +33,7 @@ nh home switch
 DotFiles/
 ├── nvim-windows/        # Windows 専用 Neovim 設定（LazyVim ベース）
 ├── wezterm/             # WezTerm 設定（Windows/macOS 共用）
+├── herdr/               # herdr 設定と自前プラグイン（nvim-nav）
 ├── starship.toml        # Starship 設定（Windows/macOS 共用）
 ├── powershell/          # PowerShell プロファイル
 ├── fonts/moralerspace/  # カスタムフォントの Nix derivation
@@ -66,7 +67,7 @@ DotFiles/
 
 **`df-root`**: `system/flake.nix` からリポジトリルートへの参照。`fonts/moralerspace` など `system/` 外のファイルを Nix で参照するために使う。
 
-**`mkOutOfStoreSymlink`**: `wezterm/`, `starship.toml` のリンクに使用。通常の `home.file` は Nix ストア経由のコピーになり read-only になるため、書き換えが必要なファイルが壊れる。`mkOutOfStoreSymlink` はリポジトリへの直接シンボリックリンクを作るのでこの問題を回避できる。
+**`mkOutOfStoreSymlink`**: `wezterm/`, `starship.toml`, `herdr/config.toml` のリンクに使用。通常の `home.file` は Nix ストア経由のコピーになり read-only になるため、書き換えが必要なファイルが壊れる。`mkOutOfStoreSymlink` はリポジトリへの直接シンボリックリンクを作るのでこの問題を回避できる。
 
 **CLI ツールは Nix、GUI アプリは Homebrew casks**: `darwin/_common/system.nix` に casks、`darwin/_common/home/packages.nix` に CLI ツールと分離している。
 
@@ -175,14 +176,20 @@ sudo /run/current-system/activate 2>&1 | perl -MTime::HiRes=time -ne 'BEGIN{$|=1
 
 全ツールで **Catppuccin Frappe** に統一している。新しいツールを追加する際もこのテーマに合わせる。
 
-## WezTerm
+## ターミナル（WezTerm + herdr）
 
-リーダーキーは `Ctrl+,`。主なカスタムキーバインド:
+ペインとタブの管理は herdr（`herdr/config.toml`、`mkOutOfStoreSymlink` でリンク）に任せ、WezTerm は外枠だけにしている。
+
+- **WezTerm**: 標準のキーバインドを使う（Leader なし）。`wezterm/keybinds.lua` には上書き分だけを置く。Ctrl+Tab / Ctrl+Shift+Tab は Alt+Tab / Alt+Shift+Tab に変換して herdr に渡す（Windows では OS が Alt+Tab を取るため）。タブバーはタブが 1 つのときは隠れる。WezTerm 自身のタブは ⌘1〜9（Windows は Ctrl+Shift+1〜9）
+- **herdr**: prefix は `Ctrl+q`。主なキー:
 
 | キー | 動作 |
 |---|---|
-| `LEADER + a` | 右 40% に Claude Code をトグル表示 |
-| `LEADER + A` | 新規タブで Claude Code を開く |
-| `LEADER + -` | ペインを縦分割 |
-| `LEADER + \|` | ペインを横分割 |
-| `LEADER + n/t/s/k` | ペイン移動（Tomisuke 配列） |
+| `Alt + n/t/s/k` | ペイン移動（Tomisuke 配列）。Neovim の分割とも連携（下記） |
+| `Alt + Tab` / `Alt + Shift + Tab` / `Alt + 1..9` | タブ移動 |
+| `prefix + n/t/s/k` | herdr のペインだけを移動 |
+| `prefix + \|` | ペインを縦に分割 |
+| `prefix + a` | 新しいタブで Claude Code を開く |
+| `prefix + Ctrl + g` | lazygit をポップアップで開く |
+
+**Neovim との移動連携**: `herdr/plugins/nvim-nav/` は aimdevlee/herdr-nvim-nav を取り込んで改造したもの（取り込み元と変更点は同ディレクトリの README）。`system/_common/home/programs/herdr.nix` が、C の補助プログラムを Nix でビルドして適用時に `~/.local/share/herdr/plugins/nvim-nav/` へコピーし `herdr plugin link` する（herdr は登録時にリンクを解決するため、Nix ストアへのリンクでは更新に追従しない）。転送するキーと Neovim のキーは `neovim/lib.nix` の方向表から生成する。herdr 側の `alt+n/t/s/k` → `nvim-nav.*` の割り当ては `herdr/config.toml` に手で書いている。Neovim のウィンドウのリサイズは `Alt + Shift + n/t/s/k`。

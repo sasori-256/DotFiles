@@ -1,0 +1,44 @@
+id = "nvim-nav"
+name = "Neovim Nav"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Move across herdr panes and Neovim splits with the same keys"
+platforms = ["macos", "linux"]
+
+# Vendored from aimdevlee/herdr-nvim-nav (MIT, see LICENSE and README.md).
+#
+# herdr has no conditional keybindings, so each direction is an action that
+# decides: hand the chord to Neovim when it owns the focused pane, otherwise
+# move herdr's pane focus. Neovim marks the pane it owns with a marker file
+# (lua/nvim-nav/), so the action needs no extra process to find out.
+#
+# The nvim-nav binary is built by Nix (system/_common/home/programs/herdr.nix)
+# with the forwarded keys baked in, and copied next to this manifest. Upstream's
+# [[build]] step is dropped: `herdr plugin link` never runs it anyway.
+#
+# Keys are bound in ~/.config/herdr/config.toml as type = "plugin_action",
+# command = "nvim-nav.<id>".
+
+[[actions]]
+id = "left"
+title = "Navigate left"
+contexts = ["global"]
+command = ["./nvim-nav", "left"]
+
+[[actions]]
+id = "down"
+title = "Navigate down"
+contexts = ["global"]
+command = ["./nvim-nav", "down"]
+
+[[actions]]
+id = "up"
+title = "Navigate up"
+contexts = ["global"]
+command = ["./nvim-nav", "up"]
+
+[[actions]]
+id = "right"
+title = "Navigate right"
+contexts = ["global"]
+command = ["./nvim-nav", "right"]

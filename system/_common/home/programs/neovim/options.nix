@@ -3,7 +3,6 @@
 {
   globals = {
     mapleader = " ";
-    snacks_animate = false;
   };
 
   opts = {
@@ -18,8 +17,8 @@
       "sjis"
     ];
     fileformats = [
-      "dos"
       "unix"
+      "dos"
     ]; # "mac" is deprecated after macOS-9
     backspace = [
       "indent"

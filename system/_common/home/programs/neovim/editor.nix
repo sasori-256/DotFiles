@@ -55,6 +55,29 @@ in
       enable = true;
       settings = {
         mode = "diagnostic"; # "workspace_diagnostics", "document_diagnostics", "quickfix", "lsp_references", "lsp_definitions", "lsp_implementations", "lsp_type_definitions", "lsp_calls"
+        # s and <c-s> collide with up / window-up in the Tomisuke layout
+        keys = {
+          s = false;
+          "<c-s>" = false;
+          "<c-v>" = false;
+          "-" = "jump_split";
+          "|" = "jump_vsplit";
+          # Same as trouble's default s
+          S = {
+            action.__raw = ''
+              function(view)
+                local f = view:get_filter("severity")
+                local severity = ((f and f.filter.severity or 0) + 1) % 5
+                view:filter({ severity = severity }, {
+                  id = "severity",
+                  template = "{hl:Title}Filter:{hl} {severity}",
+                  del = severity == 0,
+                })
+              end
+            '';
+            desc = "Toggle Severity Filter";
+          };
+        };
       };
     };
 
@@ -79,29 +102,23 @@ in
         icons = { };
         surround = {
           n_lines = 500;
+          # The default s-prefix collides with s (up) in the Tomisuke layout
+          mappings = {
+            add = "gsa";
+            delete = "gsd";
+            replace = "gsr";
+            find = "gsf";
+            find_left = "gsF";
+            highlight = "gsh";
+            update_n_lines = "gsn";
+          };
         };
         ai = { };
         pairs = { };
-        animate = { };
-        hipatterns = {
-          # highlighters = {
-          #   fixme = {
-          #     pattern = "%f[%w]()FIXME()%f[%W]";
-          #     group = "MiniHipatternsFixme";
-          #   };
-          #   hack = {
-          #     pattern = "%f[%w]()HACK()%f[%W]";
-          #     group = "MiniHipatternsHack";
-          #   };
-          #   todo = {
-          #     pattern = "%f[%w]()TODO()%f[%W]";
-          #     group = "MiniHipatternsTodo";
-          #   };
-          #   note = {
-          #     pattern = "%f[%w]()NOTE()%f[%W]";
-          #     group = "MiniHipatternsNote";
-          #   };
-          # };
+        animate = {
+          # Scroll animation restores the pre-scroll view first, so a held { / }
+          # keeps jumping to the same target and never gets past it
+          scroll.enable = false;
         };
       };
     };

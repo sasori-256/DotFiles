@@ -9,8 +9,6 @@ local config = {}
 -- Pull files
 local keybinds = require("keybinds")
 require("format")
--- require 'status'
-require("event")
 require("tabline")
 
 -- In newer versions of wezterm, use the config_builder which will
@@ -46,18 +44,13 @@ config.window_background_opacity = 0.85
 -- Tab Bar
 config.use_fancy_tab_bar = false
 config.enable_tab_bar = true
-config.hide_tab_bar_if_only_one_tab = false
+config.hide_tab_bar_if_only_one_tab = true
 config.tab_bar_at_bottom = true
 config.tab_max_width = 30
 
 config.status_update_interval = 1000
 
-config.disable_default_key_bindings = true
-config.leader = { key = ",", mods = "CTRL", timeout_milliseconds = 1500 }
 config.keys = keybinds.keys
 config.key_tables = keybinds.key_tables
-
--- 設定中
--- config.mouse_bindings = require('mousebinds').mouse_bindings
 
 return config
